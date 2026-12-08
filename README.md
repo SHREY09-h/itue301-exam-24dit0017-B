@@ -35,10 +35,10 @@ Richardson Maturity Model: **Level 2** — resources have distinct URLs and use 
 Run `npm run build` in `frontend` before and after adding lazy loading to record the main JS bundle sizes. This implementation already lazy-loads `DoctorPanel`; the pre-lazy value must come from a temporary baseline build with the lazy import replaced by a normal import.
 | Build | Main JS bundle size (raw / gzip) | DoctorPanel chunk |
 |---|---:|---:|
-| Before lazy loading (eager import) | 180.64 kB / 58.03 kB | Included in main bundle |
-| After lazy loading | 181.08 kB / 58.39 kB | 0.79 kB / 0.35 kB gzip |
+| Before lazy loading (eager import) | 180.26 kB / 58.24 kB | Included in main bundle |
+| After lazy loading | 180.77 kB / 58.59 kB | 0.76 kB / 0.39 kB gzip |
 
-Build note: the DoctorPanel is a small placeholder, so Vite's dynamic-import/preload runtime is slightly larger than the code split out; the output still confirms a separate chunk. The larger application and its dependencies remain in the initial bundle. Build output screenshots still need to be captured for the report.
+Build note: the DoctorPanel is a small placeholder, so Vite's dynamic-import/preload runtime makes the main bundle slightly larger; the output still confirms a separate chunk that is downloaded on demand. The larger application and its dependencies remain in the initial bundle. Build output screenshots still need to be captured for the report.
 
 Capture DevTools Network with Slow 3G: the DoctorPanel chunk should load only when `/doctor` opens. Store screenshots in `docs/evidence/` before report submission.
 
